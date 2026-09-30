@@ -1,324 +1,660 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>Hakari Jackpot APOCALIPSE 🎰</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cosmic Error</title>
 
 <style>
-body {
-    background: radial-gradient(circle, #1a001f, #000);
-    color: white;
-    font-family: Arial;
-    text-align: center;
-    overflow: hidden;
+:root{
+  color-scheme:dark;
+  --bg:#050509;
+  --text:#fff;
+  --muted:#a9a9b7;
+  --border:#252536;
 }
 
-/* TREMER */
-.shake { animation: shake 0.1s infinite; }
-@keyframes shake {
-    0%{transform:translate(2px,2px);}
-    50%{transform:translate(-2px,-2px);}
-    100%{transform:translate(2px,-2px);}
+*{
+  box-sizing:border-box;
 }
 
-/* SLOT */
-.slot {
-    font-size: 60px;
-    width: 90px;
-    height: 90px;
-    display: inline-block;
-    line-height: 90px;
-    border: 2px solid white;
-    margin: 5px;
-    border-radius: 10px;
-    background: #222;
+html,body{
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
 }
 
-/* NEON */
-.neon-win { animation: neonWin 0.5s infinite alternate; }
-@keyframes neonWin {
-    from { box-shadow: 0 0 10px cyan; }
-    to { box-shadow: 0 0 25px magenta; }
+body{
+  overflow-x:hidden;
 }
 
-.neon-insane { animation: neonInsane 0.2s infinite; }
-@keyframes neonInsane {
-    0% { box-shadow: 0 0 15px purple; }
-    33% { box-shadow: 0 0 20px lime; }
-    66% { box-shadow: 0 0 25px hotpink; }
+/* =========================
+   TELA INICIAL
+========================= */
+
+.gate{
+  position:fixed;
+  inset:0;
+  background:#000;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
 }
 
-/* ALAVANCA */
-.lever-container {
-    width: 80px;
-    height: 150px;
-    margin: 20px auto;
-    position: relative;
-}
-.lever-arm {
-    width: 8px;
-    height: 110px;
-    background: silver;
-    position: absolute;
-    left: 36px;
-    top: 0;
-    transform-origin: top center;
-    transition: transform 0.25s;
-}
-.knob {
-    width: 24px;
-    height: 24px;
-    background: red;
-    border-radius: 50%;
-    position: absolute;
-    bottom: -12px;
-    left: -8px;
-}
-.lever-base {
-    width: 30px;
-    height: 10px;
-    background: #555;
-    position: absolute;
-    bottom: 0;
-    left: 25px;
+.gate span{
+  font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;
+  font-size:clamp(28px,6vw,72px);
+  font-style:italic;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#fff;
+  text-shadow:0 0 18px rgba(255,255,255,.3);
+  animation:gatePulse 1.4s ease-in-out infinite;
 }
 
-/* TEXTO */
-.big-text {
-    position: fixed;
-    top: 40%;
-    width: 100%;
-    font-size: 40px;
-    font-weight: bold;
-    text-shadow: 0 0 20px white;
+.gate.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .7s ease,visibility .7s ease;
 }
 
-/* FRASES */
-#taunt {
-    margin-top: 10px;
-    font-size: 16px;
-    color: #ccc;
-    height: 20px;
+/* =========================
+   FUNDO
+========================= */
+
+.app{
+  min-height:100vh;
+
+  background:
+    radial-gradient(
+      circle at 50% 18%,
+      #17172a 0%,
+      #080810 42%,
+      #030305 100%
+    );
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:32px 18px;
+
+  position:relative;
+  isolation:isolate;
 }
 
-/* 777 VOANDO */
-.fly777 {
-    position: fixed;
-    font-size: 28px;
-    font-weight: bold;
-    animation: neonText 0.3s infinite alternate;
-}
-@keyframes neonText {
-    0% { color: purple; }
-    33% { color: lime; }
-    66% { color: hotpink; }
+.app:before{
+  content:"";
+
+  position:fixed;
+  inset:-20%;
+
+  background:
+    conic-gradient(
+      from 0deg,
+      #ff004c,
+      #ff8a00,
+      #ffe600,
+      #00ff8a,
+      #00c8ff,
+      #6b4cff,
+      #ff00d4,
+      #ff004c
+    );
+
+  filter:blur(90px);
+  opacity:.13;
+
+  animation:spin 14s linear infinite;
+
+  z-index:-2;
 }
 
-/* BOTÃO */
-.secret {
-    position: fixed;
-    bottom: 8px;
-    right: 8px;
-    font-size: 18px;
-    opacity: 0.3;
-    cursor: pointer;
+.app:after{
+  content:"";
+
+  position:fixed;
+  inset:0;
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.025) 1px,
+      transparent 1px
+    );
+
+  background-size:42px 42px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      black 25%,
+      black 75%,
+      transparent
+    );
+
+  z-index:-1;
 }
 
+/* =========================
+   CONTEÚDO
+========================= */
+
+.shell{
+  width:min(980px,100%);
+  text-align:center;
+}
+
+.eyebrow{
+  font-size:12px;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:#b8b8c7;
+  margin-bottom:15px;
+}
+
+/* =========================
+   NICK
+========================= */
+
+h1{
+  margin:0;
+
+  font-family:
+    Impact,
+    Haettenschweiler,
+    "Arial Narrow Bold",
+    sans-serif;
+
+  font-size:clamp(58px,12vw,150px);
+
+  line-height:.82;
+
+  font-style:italic;
+  font-weight:900;
+
+  letter-spacing:-.045em;
+
+  text-transform:uppercase;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff1744,
+      #ff8c00,
+      #fff000,
+      #00ff8c,
+      #00d9ff,
+      #7357ff,
+      #ff22cf,
+      #ff1744
+    );
+
+  background-size:500% 100%;
+
+  -webkit-background-clip:text;
+  background-clip:text;
+
+  color:transparent;
+
+  animation:rgb 7s linear infinite;
+
+  filter:
+    drop-shadow(
+      0 0 22px rgba(0,220,255,.18)
+    );
+}
+
+.sub{
+  margin:20px auto 30px;
+
+  color:var(--muted);
+
+  font-size:14px;
+
+  max-width:620px;
+}
+
+/* =========================
+   SPOTIFY
+========================= */
+
+.card{
+  background:rgba(13,13,22,.78);
+
+  border:1px solid var(--border);
+
+  border-radius:26px;
+
+  padding:14px;
+
+  box-shadow:
+    0 25px 80px rgba(0,0,0,.45),
+    0 0 60px rgba(80,80,255,.08);
+
+  backdrop-filter:blur(14px);
+}
+
+.spotify-wrap{
+  position:relative;
+}
+
+.spotify{
+  width:100%;
+  height:420px;
+
+  border:0;
+  border-radius:18px;
+
+  background:#12121b;
+}
+
+/*
+  BOTÃO SOBRE O PLAYER
+
+  Ele fica dentro da área visual do Spotify.
+*/
+
+.random-overlay{
+  position:absolute;
+
+  left:50%;
+  bottom:16px;
+
+  transform:translateX(-50%);
+
+  z-index:2;
+
+  border:1px solid rgba(255,255,255,.2);
+
+  border-radius:999px;
+
+  background:rgba(0,0,0,.82);
+
+  color:#fff;
+
+  padding:10px 18px;
+
+  font:
+    700 12px Arial;
+
+  letter-spacing:.08em;
+
+  cursor:pointer;
+
+  backdrop-filter:blur(8px);
+
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+.random-overlay:hover{
+  background:rgba(30,30,40,.95);
+
+  transform:
+    translateX(-50%)
+    scale(1.04);
+}
+
+.random-overlay:active{
+  transform:
+    translateX(-50%)
+    scale(.96);
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status{
+  margin-top:12px;
+
+  min-height:18px;
+
+  color:#aaaabc;
+
+  font-size:12px;
+}
+
+.hint{
+  display:flex;
+
+  justify-content:center;
+
+  gap:10px;
+
+  flex-wrap:wrap;
+
+  margin-top:18px;
+}
+
+.pill{
+  font-size:12px;
+
+  color:#d6d6df;
+
+  border:1px solid #29293a;
+
+  border-radius:999px;
+
+  padding:8px 12px;
+
+  background:#0b0b12;
+}
+
+.pulse{
+  display:inline-block;
+
+  width:7px;
+  height:7px;
+
+  border-radius:50%;
+
+  background:#00ff9d;
+
+  box-shadow:
+    0 0 14px #00ff9d;
+
+  margin-right:6px;
+
+  animation:pulse 1.4s infinite;
+}
+
+footer{
+  margin-top:24px;
+
+  font-size:11px;
+
+  color:#6e6e7e;
+
+  letter-spacing:.14em;
+
+  text-transform:uppercase;
+}
+
+/* =========================
+   ANIMAÇÕES
+========================= */
+
+@keyframes rgb{
+  0%{
+    background-position:0% 50%;
+  }
+
+  100%{
+    background-position:500% 50%;
+  }
+}
+
+@keyframes spin{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes pulse{
+  50%{
+    opacity:.35;
+    transform:scale(.7);
+  }
+}
+
+@keyframes gatePulse{
+  50%{
+    opacity:.45;
+    transform:scale(.98);
+  }
+}
+
+/* =========================
+   CELULAR
+========================= */
+
+@media(max-width:600px){
+
+  .app{
+    padding:24px 12px;
+  }
+
+  .card{
+    padding:8px;
+    border-radius:20px;
+  }
+
+  .spotify{
+    height:430px;
+  }
+
+  h1{
+    font-size:clamp(
+      45px,
+      15vw,
+      78px
+    );
+  }
+
+  .sub{
+    font-size:13px;
+  }
+
+  .random-overlay{
+    bottom:12px;
+
+    font-size:11px;
+
+    padding:9px 14px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<h1>🎰 HAKARI JACKPOT APOCALIPSE 🎰</h1>
+<!-- =========================
+     TELA PRETA
+========================= -->
 
-<div>
-    <div class="slot" id="s1">❓</div>
-    <div class="slot" id="s2">❓</div>
-    <div class="slot" id="s3">❓</div>
+<div
+  class="gate"
+  id="gate"
+  role="button"
+  tabindex="0"
+  aria-label="Clique para continuar"
+>
+  <span>CLIQUE PARA CONTINUAR</span>
 </div>
 
-<div class="lever-container">
-    <div class="lever-arm" id="lever">
-        <div class="knob"></div>
+
+<!-- =========================
+     SITE
+========================= -->
+
+<main class="app">
+
+<section
+  class="shell"
+  aria-label="The Cosmic Error Spotify"
+>
+
+  <div class="eyebrow">
+    transmission // cosmic frequency
+  </div>
+
+
+  <h1>
+    The Cosmic Error
+  </h1>
+
+
+  <p class="sub">
+    Uma frequência perdida entre o caos e o infinito.
+    Aperte play e deixe a playlist fazer o resto.
+  </p>
+
+
+  <!-- =========================
+       PLAYER SPOTIFY
+  ========================= -->
+
+  <div class="card">
+
+    <div class="spotify-wrap">
+
+      <iframe
+        class="spotify"
+        title="Playlist do Spotify — The Cosmic Error"
+        src="https://open.spotify.com/embed/playlist/0fsKG3pB67vyCUF4YdtziS?utm_source=generator&theme=0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="eager"
+      >
+      </iframe>
+
+
+      <!--
+        O botão fica visualmente dentro
+        do quadrado do Spotify.
+      -->
+
+      <button
+        class="random-overlay"
+        id="randomTrack"
+        type="button"
+      >
+        ⚡ SHUFFLE NO SPOTIFY
+      </button>
+
     </div>
-    <div class="lever-base"></div>
-</div>
 
-<p>Clique na alavanca</p>
+  </div>
 
-<input type="file" id="musicInput" accept="audio/*">
-<p style="font-size:12px;">coloque aqui a musica que deseja ouvir quando fizer jackpot 777</p>
 
-<div id="result">A sorte decide...</div>
-<div id="taunt"></div>
+  <div
+    class="status"
+    id="status"
+    aria-live="polite"
+  >
+    Clique em SHUFFLE para abrir a playlist no Spotify.
+  </div>
 
-<audio id="winMusic"></audio>
 
-<div class="secret" onclick="force777()">🍀</div>
+  <div class="hint">
+
+    <span class="pill">
+      <span class="pulse"></span>
+      playlist conectada
+    </span>
+
+    <span class="pill">
+      Spotify • The Cosmic Error
+    </span>
+
+  </div>
+
+
+  <footer>
+    THE COSMIC ERROR — BETWEEN ORDER AND CHAOS
+  </footer>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
 
 <script>
-const lever = document.getElementById("lever");
-const audio = document.getElementById("winMusic");
-const slots = document.querySelectorAll(".slot");
 
-let spinning = false;
-let tauntInterval;
+const gate =
+  document.getElementById("gate");
 
-// FRASES
-const taunts = [
-"isso... continua tentando 😈",
-"quase kkkkk (mentira)",
-"o cassino agradece 💀",
-"mais uma tentativa inútil",
-"vc acha que vai ganhar?",
-"hakari tá rindo de vc agora"
-];
+const randomTrack =
+  document.getElementById("randomTrack");
 
-const winTaunts = [
-"ok… isso foi inesperado 😳",
-"não acredito que vc conseguiu",
-"foi sorte… pura sorte"
-];
+const status =
+  document.getElementById("status");
 
-const insaneTaunts = [
-"HAHAHAHAHAHA",
-"ENERGIA INFINITA",
-"QUEBROU TUDO",
-"VOCÊ NÃO DEVERIA TER CONSEGUIDO",
-"O SISTEMA CAIU"
-];
 
-// MUSICA
-musicInput.onchange = e => {
-    let f = e.target.files[0];
-    if (f) audio.src = URL.createObjectURL(f);
-};
+/* =========================
+   ENTRAR NO SITE
+========================= */
 
-// ALAVANCA
-lever.onclick = () => {
-    if (spinning) return;
+function enterSite(){
 
-    lever.style.transform = "rotate(65deg)";
-    setTimeout(()=> lever.style.transform="rotate(0deg)",250);
+  gate.classList.add("hidden");
 
-    spin();
-};
+  document.body.style.overflow="auto";
 
-function randomSymbol(){
-    let r=Math.random();
-    if(r<0.02)return "7";
-    if(r<0.3)return "💀";
-    if(r<0.5)return "🔥";
-    if(r<0.7)return "⚡";
-    if(r<0.85)return "💎";
-    return "🍀";
 }
 
-function spin(){
-    spinning=true;
-    startTaunts();
 
-    let spins=20;
-    let i=setInterval(()=>{
-        s1.innerHTML=randomSymbol();
-        s2.innerHTML=randomSymbol();
-        s3.innerHTML=randomSymbol();
-        spins--;
+gate.addEventListener(
+  "click",
+  enterSite
+);
 
-        if(spins<=0){
-            clearInterval(i);
-            stopTaunts();
-            checkWin();
-            spinning=false;
-        }
-    },70);
-}
 
-function startTaunts(){
-    tauntInterval=setInterval(()=>{
-        taunt.innerText=taunts[Math.floor(Math.random()*taunts.length)];
-    },800);
-}
+gate.addEventListener(
+  "keydown",
+  event => {
 
-function stopTaunts(){
-    clearInterval(tauntInterval);
-}
+    if(
+      event.key === "Enter" ||
+      event.key === " "
+    ){
 
-function checkWin(){
-    let a=s1.innerHTML,b=s2.innerHTML,c=s3.innerHTML;
+      event.preventDefault();
 
-    if(a==="7"&&b==="7"&&c==="7")insaneJackpot();
-    else if(a===b&&b===c)normalJackpot();
-    else{
-        result.innerHTML="💀 perdeu...";
-        taunt.innerText="kkkkk perdeu de novo";
+      enterSite();
+
     }
-}
 
-function normalJackpot(){
-    result.innerHTML="✨ JACKPOT ✨";
-    taunt.innerText=winTaunts[Math.floor(Math.random()*winTaunts.length)];
+  }
+);
 
-    slots.forEach(s=>s.classList.add("neon-win"));
-    setTimeout(()=>slots.forEach(s=>s.classList.remove("neon-win")),2000);
 
-    if(audio.src)audio.play();
-}
+/* =========================
+   SHUFFLE
+========================= */
 
-function insaneJackpot(){
-    result.innerHTML="💜 777 APOCALIPSE 💜";
+randomTrack.addEventListener(
+  "click",
+  () => {
 
-    document.body.classList.add("shake");
-    slots.forEach(s=>s.classList.add("neon-insane"));
+    status.textContent =
+      "Abrindo a playlist no Spotify...";
 
-    let text=document.createElement("div");
-    text.className="big-text";
-    text.innerText="Great gain of infinite energy for 4 minutes";
-    document.body.appendChild(text);
 
-    let spam=setInterval(()=>{
-        taunt.innerText=insaneTaunts[Math.floor(Math.random()*insaneTaunts.length)];
-    },200);
+    /*
+      O Spotify não permite que o JavaScript
+      externo controle o shuffle do iframe.
 
-    let spawn=setInterval(()=>{
-        let el=document.createElement("div");
-        el.className="fly777";
-        el.innerText="777";
-        el.style.left=Math.random()*100+"vw";
-        el.style.top=Math.random()*100+"vh";
+      Portanto abrimos a playlist oficial.
+      O usuário pode ativar o Shuffle dentro
+      do próprio Spotify.
+    */
 
-        let angle=Math.random()*360;
-        let dist=200+Math.random()*300;
+    window.open(
+      "https://open.spotify.com/playlist/0fsKG3pB67vyCUF4YdtziS",
+      "_blank",
+      "noopener"
+    );
 
-        el.animate([
-            {transform:"translate(0,0)"},
-            {transform:`translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px)`}
-        ],{duration:1000});
+  }
+);
 
-        document.body.appendChild(el);
-        setTimeout(()=>el.remove(),2000);
-
-    },80);
-
-    setTimeout(()=>{
-        clearInterval(spawn);
-        clearInterval(spam);
-        document.body.classList.remove("shake");
-        slots.forEach(s=>s.classList.remove("neon-insane"));
-        text.remove();
-    },131000);
-
-    if(audio.src)audio.play();
-}
-
-// BOTÃO
-function force777(){
-    if(spinning)return;
-    s1.innerHTML="7";
-    s2.innerHTML="7";
-    s3.innerHTML="7";
-    insaneJackpot();
-}
 </script>
 
 </body>
